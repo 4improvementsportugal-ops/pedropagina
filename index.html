@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#081421">
-<title>Consultoria Estratégica 1:1 | Pedro Casimiro</title>
+<title>Consultoria Estratégica 1:1 | Pedro Ferreira</title>
 <meta name="description" content="Sessão estratégica de 60 minutos para brokers e donos de agências imobiliárias. Em até 24 horas recebes um mapa da tua operação e uma proposta de transformação.">
-<meta property="og:title" content="Consultoria Estratégica 1:1 | Pedro Casimiro">
+<meta property="og:title" content="Consultoria Estratégica 1:1 | Pedro Ferreira">
 <meta property="og:description" content="A tua agência pode funcionar de uma forma completamente diferente. Sessão de 60 minutos + mapa da operação em até 24 horas.">
 <meta property="og:image" content="assets/pedro.webp">
 <meta property="og:type" content="website">
@@ -55,7 +55,6 @@ h3{font-size:22px;line-height:1.3;letter-spacing:-.025em}
 .btn-gold:hover::after{transform:translateX(120%)}
 .btn-line{border-color:rgba(229,220,201,.4);background:rgba(17,29,43,.5);backdrop-filter:blur(8px)}
 .btn-line:hover{border-color:var(--champagne)}
-.arrow{transition:transform .25s var(--ease)}.btn:hover .arrow{transform:translateX(4px)}
 
 /* reveal */
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
@@ -65,9 +64,9 @@ h3{font-size:22px;line-height:1.3;letter-spacing:-.025em}
 /* header */
 .hdr{position:sticky;top:0;z-index:20;background:rgba(8,20,33,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(235,206,166,.12)}
 .hdr .wrap{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.brand{border-left:1px solid var(--gold);padding:2px 0 3px 16px;display:flex;flex-direction:column}
-.brand b{font:400 20px/1.15 var(--serif);letter-spacing:-.03em;white-space:nowrap}
-.brand small{font-size:11px;color:#d3bda2}
+.brand{border-left:1px solid var(--gold);padding:4px 0 4px 16px;display:flex;flex-direction:row;align-items:center;gap:14px}
+.brand img{display:block;height:46px;width:auto;flex-shrink:0}
+.brand small{font-size:15px;line-height:1.3;color:#d3bda2;white-space:nowrap}
 .nav{display:flex;align-items:center;gap:30px;margin-left:auto}
 .nav a{font-size:13px;font-weight:600;color:#e7e9ec;transition:color .2s}
 .nav a:hover{color:var(--champagne)}
@@ -163,6 +162,7 @@ section{position:relative}
 .exp-grid{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:64px;align-items:start}
 .exp-main,.exp-offer,.hero-grid>*,.vs>*,.about>*{min-width:0}
 .exp-offer{position:sticky;top:100px}
+@media(max-height:1180px){.exp-offer{position:static}}
 .about{display:grid;grid-template-columns:250px 1fr;gap:44px;align-items:center}
 .about .portrait{width:250px}
 .about .portrait img{filter:drop-shadow(0 30px 50px rgba(0,0,0,.5))}
@@ -186,13 +186,20 @@ section{position:relative}
 .counter .num .u{font-size:.42em;letter-spacing:-.02em;color:var(--pale);font-style:italic}
 .counter .lbl{display:block;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
 .counter p{margin:0;font-size:14px;line-height:1.55;color:#c9d0d8;position:relative;z-index:1}
-.marquee{margin-top:70px;border-block:1px solid var(--line);padding:22px 0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.marquee-in{display:flex;gap:56px;width:max-content;animation:mq 32s linear infinite}
-.marquee:hover .marquee-in{animation-play-state:paused}
-.marquee-in span{font:400 26px/1 var(--serif);letter-spacing:-.03em;color:#d9c8ae;white-space:nowrap;display:flex;align-items:center;gap:56px}
-.marquee-in span::after{content:"◆";font-size:9px;color:var(--gold)}
-.marquee-in .hl{font:500 34px/1 var(--serif);letter-spacing:-.03em;color:#fff;padding:14px 30px;border-radius:999px;border:1px solid rgba(223,178,115,.8);background:linear-gradient(135deg,rgba(231,191,133,.28),rgba(16,35,55,.7));box-shadow:0 0 34px rgba(205,162,106,.28),inset 0 1px rgba(255,255,255,.12)}
-@keyframes mq{to{transform:translateX(-50%)}}
+.exp-logos{margin-top:76px}
+.logo-panel{margin-top:34px;border-block:1px solid var(--line);padding:26px 0;overflow:hidden}
+.logo-marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);overflow:hidden}
+.logo-track{display:flex;align-items:center;gap:56px;width:max-content;animation:logo-scroll var(--dur,72s) linear infinite}
+.logo-panel:hover .logo-track{animation-play-state:paused}
+.lg{display:flex;align-items:center;gap:56px;flex-shrink:0}
+.lg::after{content:"◆";font-size:9px;color:var(--gold)}
+.lg img{display:block;height:var(--h,46px);width:auto;flex-shrink:0;opacity:.8;transition:opacity .3s,transform .4s var(--ease)}
+.lg:hover img{opacity:1;transform:scale(1.07)}
+.lg .hl{padding:14px 34px;border-radius:999px;border:1px solid rgba(223,178,115,.8);background:linear-gradient(135deg,rgba(231,191,133,.28),rgba(16,35,55,.7));box-shadow:0 0 34px rgba(205,162,106,.28),inset 0 1px rgba(255,255,255,.12)}
+.lg .hl img{opacity:1}
+@keyframes logo-scroll{to{transform:translateX(calc(-50% - 28px))}}
+@media(prefers-reduced-motion:reduce){.logo-track{animation:none;flex-wrap:wrap;justify-content:center;row-gap:28px;width:auto;padding:0 20px}.lg[aria-hidden=true]{display:none}.lg::after{display:none}.logo-track{gap:40px}.logo-marquee{mask-image:none;-webkit-mask-image:none}}
+@media(max-width:560px){.logo-panel{padding:20px 0}.logo-track,.lg{gap:36px}.lg img{height:calc(var(--h,46px)*.78)}.lg .hl{padding:10px 24px}@keyframes logo-scroll{to{transform:translateX(calc(-50% - 18px))}}}
 .marquee-cap{text-align:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:70px 0 18px}
 .prestige{margin-top:50px;display:flex;gap:22px;align-items:center;padding:26px 30px;border-radius:16px;border:1px solid rgba(223,178,115,.6);background:linear-gradient(135deg,rgba(231,191,133,.12),rgba(16,35,55,.6));box-shadow:0 0 40px rgba(205,162,106,.1)}
 .prestige .dot{flex:0 0 14px;height:14px;border-radius:50%;background:var(--champagne);box-shadow:0 0 0 0 rgba(231,191,133,.6);animation:pulse 2.4s infinite}
@@ -242,6 +249,17 @@ section{position:relative}
 .price{font:400 72px/1 var(--serif);letter-spacing:-.07em;white-space:nowrap}
 .priceline span{color:var(--muted);font-size:14px}
 .price-card .btn{width:100%}
+.lead-form{display:grid;gap:16px}
+.fld label{display:block;margin-bottom:7px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--champagne)}
+.fld input{width:100%;min-height:54px;padding:14px 16px;border-radius:10px;border:1px solid rgba(231,191,133,.35);background:rgba(8,20,33,.75);color:#fff;font:inherit;font-size:16px;transition:border-color .2s,box-shadow .2s,background .2s}
+.fld input::placeholder{color:#7f8a98}
+.fld input:hover{border-color:rgba(231,191,133,.6)}
+.fld input:focus{outline:none;border-color:var(--champagne);background:rgba(8,20,33,.95);box-shadow:0 0 0 3px rgba(231,191,133,.22)}
+.fld .msg{display:none;margin-top:7px;font-size:13px;color:#f2a99a}
+.fld.err input{border-color:#e58a79}
+.fld.err .msg{display:block}
+.lead-form .btn{margin-top:6px}
+.lead-form .btn[disabled]{opacity:.75;cursor:default}
 .price-card small{display:block;text-align:center;color:var(--muted);margin-top:16px;font-size:13px}
 
 footer{position:relative;background:linear-gradient(180deg,#e8d5b4,#d8bd92);color:var(--ink);border-top:3px solid #101a24;padding:64px 0 60px}
@@ -281,15 +299,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;
 .vfoot{margin-top:30px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .vyt{min-height:64px;padding:18px 42px;gap:16px;font-size:16px;letter-spacing:.02em;color:var(--pale);border:1px solid var(--champagne);border-radius:12px;background:#12263b;box-shadow:0 16px 36px rgba(8,20,33,.4),0 0 0 4px rgba(205,162,106,.16);backdrop-filter:none}
 .vyt:hover{background:#1a3550;color:#fff;border-color:var(--pale);box-shadow:0 22px 46px rgba(8,20,33,.5),0 0 0 6px rgba(205,162,106,.24)}
-.vyt .arrow{font-size:20px}
 .vbar{flex:1 1 200px;max-width:420px;height:3px;border-radius:3px;background:rgba(158,115,61,.2);overflow:hidden}
 .vbar i{display:block;height:100%;width:20%;background:linear-gradient(90deg,#9e733d,#cda26a);border-radius:3px;transition:width .3s,margin .3s}
 
-.modal{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)}
-.modal.on{display:flex}
-.dlg{background:#122338;border:1px solid var(--line);border-radius:16px;padding:34px;width:min(440px,100%);position:relative;box-shadow:0 25px 80px #0009}
-.dlg h2{font-size:28px;margin-bottom:12px;padding-right:36px}.dlg p{color:#c8d0d8;font-size:15px;margin:0}
-.dlg button{position:absolute;top:14px;right:16px;border:0;background:none;color:var(--champagne);font-size:26px}
 
 @media(max-width:980px){
   .wrap{width:calc(100% - 40px)}
@@ -345,7 +357,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;
 
 <header class="hdr">
   <div class="wrap">
-    <a href="#topo" class="brand" aria-label="Pedro Casimiro — início"><b>PEDRO CASIMIRO</b><small>Consultoria imobiliária e IA</small></a>
+    <a href="#topo" class="brand" aria-label="Pedro Ferreira — início"><img src="assets/pf-assinatura.webp" alt="PF — Pedro Ferreira" width="355" height="214"><small>Consultoria imobiliária e IA</small></a>
   </div>
   <div class="progress" id="progress"></div>
 </header>
@@ -358,16 +370,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;
     <div class="hero-grid">
       <div>
         <h1 class="rv" style="--d:.08s;margin-top:0">A tua agência pode funcionar de uma forma <em>completamente diferente.</em></h1>
-        <p class="lead rv" style="--d:.16s">Imagina uma agência onde <strong>brokers e consultores trabalham de forma alinhada</strong>, os processos funcionam em conjunto e a Inteligência Artificial ajuda a transformar oportunidades em ações.</p>
+        <p class="lead rv" style="--d:.16s">Imagina uma agência onde <strong>brokers e consultores trabalham de forma alinhada</strong>, os processos funcionam em conjunto e a Inteligência Artificial ajuda a transformar oportunidades em negócios.</p>
         <p class="lead rv" style="--d:.24s"><strong>Em 60 minutos, identificamos o que está a limitar o desempenho dos brokers, dos consultores e da operação como um todo, e desenhamos um caminho para transformar a tua agência.</strong></p>
         <div class="hero-cta rv" style="--d:.36s">
-          <a class="btn btn-gold" href="#oferta">Quero transformar a minha agência <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-gold" href="#oferta">Quero transformar a minha agência</a>
         </div>
       </div>
       <div class="portrait rv rv-r" style="--d:.2s">
         <div class="glow"></div>
         <div class="ring r3"></div><div class="ring r2"></div><div class="ring"></div>
-        <img src="assets/pedro.webp" alt="Pedro Casimiro" width="900" height="900" fetchpriority="high">
+        <img src="assets/pedro.webp" alt="Pedro Ferreira" width="900" height="900" fetchpriority="high">
         <div class="chip c1">60 minutos<small>Sessão 1:1</small></div>
         <div class="chip c2">Mapa em 24h<small>Proposta incluída</small></div>
       </div>
@@ -439,7 +451,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;
     </ol>
 
     <div class="flow-cta rv">
-      <a class="btn btn-gold" href="#oferta">Quero o meu diagnóstico <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn-gold" href="#oferta">Quero o meu diagnóstico</a>
     </div>
   </div>
 </section>
@@ -452,13 +464,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;
     <div class="about">
       <div class="portrait rv rv-l">
         <div class="glow"></div><div class="ring r2"></div><div class="ring"></div>
-        <img src="assets/pedro.webp" alt="Pedro Casimiro, fundador da 4Improvements" width="900" height="900" loading="lazy">
-        <div class="id-card"><b>Pedro Casimiro</b><small>Fundador da 4Improvements</small></div>
+        <img src="assets/pedro2.webp" alt="Pedro Ferreira, fundador da 4Improvements" width="512" height="512" loading="lazy">
+        <div class="id-card"><b>Pedro Ferreira</b><small>Fundador da 4Improvements</small></div>
       </div>
       <div>
         <h2 class="rv">Vou analisar <em>a realidade da tua agência.</em></h2>
         <div class="story">
-          <p class="rv">Sou Pedro Casimiro, engenheiro biomédico de formação e fundador da 4Improvements.</p>
+          <p class="rv">Sou Pedro Ferreira, engenheiro biomédico de formação e fundador da 4Improvements.</p>
           <p class="rv">A engenharia ensinou-me a olhar para problemas complexos como <strong>sistemas</strong>.</p>
           <p class="rv">Quando comecei a trabalhar com agências imobiliárias, percebi que muitos dos maiores desafios não estavam na falta de oportunidades, mas na forma como pessoas, processos e tecnologia se relacionavam.</p>
           <p class="rv">Foi a partir dessa visão que comecei a desenvolver soluções para operações imobiliárias.</p>
@@ -472,19 +484,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;
       <div class="counter rv" style="--d:.1s"><span class="lbl">Comissões</span><div class="num"><span>+</span><span data-count="5">5</span><span class="u">M€</span></div><p>Mais de 5 milhões de euros em comissões que ajudámos a gerar.</p></div>
       <div class="counter rv" style="--d:.2s"><span class="lbl">Experiência</span><div class="num"><span data-count="3">3</span><span class="u">anos</span></div><p>A trabalhar diretamente com brokers e equipas imobiliárias.</p></div>
     </div>
+    <p class="rv" style="max-width:820px;font-size:18px;color:#c9d0d8;margin:44px 0 0">Ao longo desse percurso, desenhámos soluções para profissionais e agências de diferentes redes, incluindo RE/MAX, ERA, Keller Williams, Century 21 e Decisões &amp; Soluções e RE/MAX Prestige. O mesmo trabalho de fundo que vou aplicar ao diagnóstico da tua agência.</p>
 
-    <p class="rv" style="max-width:820px;font-size:18px;color:#c9d0d8">Ao longo desse percurso, desenhámos soluções para profissionais e agências de diferentes redes, incluindo RE/MAX, ERA, Keller Williams, Century 21 e Decisões &amp; Soluções, <strong style="color:var(--champagne);font-weight:600">RE/MAX Prestige</strong>. O mesmo trabalho de fundo que vou aplicar ao diagnóstico da tua agência.</p>
-    <div class="marquee rv" aria-hidden="true">
-      <div class="marquee-in">
-        <span><b class="hl">RE/MAX Prestige</b></span><span>RE/MAX</span><span>ERA</span><span>Keller Williams</span><span>Century 21</span><span>Decisões &amp; Soluções</span>
-        <span><b class="hl">RE/MAX Prestige</b></span><span>RE/MAX</span><span>ERA</span><span>Keller Williams</span><span>Century 21</span><span>Decisões &amp; Soluções</span>
-      </div>
-    </div>
 
     </div>
     <aside class="exp-offer" id="oferta" aria-label="Oferta">
     <div class="price-card rv rv-r">
-      <span class="eyebrow" style="display:block;margin-bottom:8px">Consultoria individual com Pedro Casimiro</span>
+      <span class="eyebrow" style="display:block;margin-bottom:8px">Consultoria individual com Pedro Ferreira</span>
       <p class="inc-t">O que está incluído</p>
       <div class="inc">
         <div><h3>Sessão estratégica 1:1 de 60 minutos</h3><p>Diagnóstico dos processos e da estrutura operacional da agência.</p></div>
@@ -492,11 +498,83 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;
         <div><h3>Proposta de transformação</h3><p>Recomendações para melhorar os desafios identificados e orientar os próximos passos.</p></div>
       </div>
       <div class="priceline"><div class="price">350 €</div><span>Por sessão individual.</span></div>
-      <!-- Ligar ao link de marcação/pagamento em BOOKING_URL (no fim da página) -->
-      <a class="btn btn-gold" data-book href="#oferta">Quero marcar a minha sessão <span class="arrow" aria-hidden="true">→</span></a>
-      <small>Escolhe a data e o horário que melhor se adaptam à tua agenda.</small>
+      <form class="lead-form" id="lead-form" novalidate>
+        <div class="fld">
+          <label for="f-nome">Nome</label>
+          <input id="f-nome" name="nome" type="text" autocomplete="name" placeholder="O teu nome" required>
+          <span class="msg" role="alert"></span>
+        </div>
+        <div class="fld">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="o.teu@email.com" required>
+          <span class="msg" role="alert"></span>
+        </div>
+        <div class="fld">
+          <label for="f-tel">Telemóvel</label>
+          <input id="f-tel" name="telemovel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+351 9XX XXX XXX" required>
+          <span class="msg" role="alert"></span>
+        </div>
+        <button class="btn btn-gold" type="submit" id="lead-btn">Quero marcar a minha sessão</button>
+        <small>Ao enviar, abrimos o WhatsApp para continuares a conversa.</small>
+      </form>
     </div>
     </aside>
+    </div>
+    <div class="exp-logos">
+    <div class="logo-panel rv" role="group" aria-label="Agências e empresas com quem trabalhámos">
+      <div class="logo-marquee">
+        <div class="logo-track" style="--dur:72s">
+          <span class="lg"><span class="hl"><img src="assets/logos-light/remax-prestige.webp" alt="RE/MAX Prestige" width="333" height="132" style="--h:56px" decoding="async"></span></span>
+          <span class="lg"><img src="assets/logos-light/remax-g4.webp" alt="Grupo G4 RE/MAX" width="107" height="95" style="--h:66px" decoding="async"></span>
+          <span class="lg"><img src="assets/logos-light/orto-m.webp" alt="ORTO-M Clínica Médico Dentária" width="327" height="139" style="--h:60px" decoding="async"></span>
+          <span class="lg"><img src="assets/logos-light/dental-fixe.webp" alt="Dental Fixe" width="402" height="178" style="--h:61px" decoding="async"></span>
+          <span class="lg"><img src="assets/logos-light/jcjd.webp" alt="Equipa JCJD RE/MAX" width="326" height="149" style="--h:62px" decoding="async"></span>
+          <span class="lg"><img src="assets/logos-light/c21-casabela.webp" alt="Century 21 CasaBela" width="193" height="286" style="--h:66px" decoding="async"></span>
+          <span class="lg"><img src="assets/logos-light/valley-kw.webp" alt="Valley Keller Williams" width="175" height="73" style="--h:60px" decoding="async"></span>
+          <span class="lg"><img src="assets/logos-light/sa-team.webp" alt="Susana Andrade Real Estate" width="454" height="169" style="--h:56px" decoding="async"></span>
+          <span class="lg"><img src="assets/logos-light/c21-nacoes.webp" alt="CENTURY 21 Nações" width="480" height="119" style="--h:46px" decoding="async"></span>
+          <span class="lg"><img src="assets/logos-light/era-benfica.webp" alt="ERA Benfica" width="255" height="389" style="--h:66px" decoding="async"></span>
+          <span class="lg"><img src="assets/logos-light/hallstar.webp" alt="Hallstar" width="480" height="317" style="--h:66px" decoding="async"></span>
+          <span class="lg"><img src="assets/logos-light/7hills.webp" alt="7Hills Lisbon Realty" width="453" height="154" style="--h:54px" decoding="async"></span>
+          <span class="lg"><img src="assets/logos-light/hm-team.webp" alt="HM Team" width="343" height="248" style="--h:66px" decoding="async"></span>
+          <span class="lg"><img src="assets/logos-light/vm-real-estate.webp" alt="VM Real Estate" width="480" height="293" style="--h:66px" decoding="async"></span>
+          <span class="lg"><img src="assets/logos-light/newbroker.webp" alt="New Broker Imobiliária Master" width="214" height="349" style="--h:66px" decoding="async"></span>
+          <span class="lg"><img src="assets/logos-light/viver-nas-ondas.webp" alt="Viver nas Ondas" width="480" height="120" style="--h:46px" decoding="async"></span>
+          <span class="lg"><img src="assets/logos-light/ap-imobiliaria.webp" alt="AP Imobiliária" width="480" height="329" style="--h:66px" decoding="async"></span>
+          <span class="lg"><img src="assets/logos-light/feel-your-home.webp" alt="Feel Your Home" width="330" height="132" style="--h:58px" decoding="async"></span>
+          <span class="lg"><img src="assets/logos-light/wise.webp" alt="Wise Real Estate" width="389" height="295" style="--h:66px" decoding="async"></span>
+          <span class="lg"><img src="assets/logos-light/livingwell.webp" alt="LivingWell Properties" width="368" height="362" style="--h:66px" decoding="async"></span>
+          <span class="lg"><img src="assets/logos-light/maisconsultores.webp" alt="MaisConsultores" width="520" height="57" style="--h:22px" decoding="async"></span>
+          <span class="lg"><img src="assets/logos-light/imo-feira.webp" alt="Imo-Feira" width="306" height="100" style="--h:53px" decoding="async"></span>
+          <span class="lg"><img src="assets/logos-light/era-arrabida.webp" alt="ERA Gaia Arrábida" width="119" height="200" style="--h:66px" decoding="async"></span>
+          <span class="lg"><img src="assets/logos-light/c21-cardeira-costa.webp" alt="CENTURY 21 Cardeira &amp; Costa" width="204" height="53" style="--h:47px" decoding="async"></span>
+          <span class="lg" aria-hidden="true"><span class="hl"><img src="assets/logos-light/remax-prestige.webp" alt="" width="333" height="132" style="--h:56px" decoding="async"></span></span>
+          <span class="lg" aria-hidden="true"><img src="assets/logos-light/remax-g4.webp" alt="" width="107" height="95" style="--h:66px" decoding="async"></span>
+          <span class="lg" aria-hidden="true"><img src="assets/logos-light/orto-m.webp" alt="" width="327" height="139" style="--h:60px" decoding="async"></span>
+          <span class="lg" aria-hidden="true"><img src="assets/logos-light/dental-fixe.webp" alt="" width="402" height="178" style="--h:61px" decoding="async"></span>
+          <span class="lg" aria-hidden="true"><img src="assets/logos-light/jcjd.webp" alt="" width="326" height="149" style="--h:62px" decoding="async"></span>
+          <span class="lg" aria-hidden="true"><img src="assets/logos-light/c21-casabela.webp" alt="" width="193" height="286" style="--h:66px" decoding="async"></span>
+          <span class="lg" aria-hidden="true"><img src="assets/logos-light/valley-kw.webp" alt="" width="175" height="73" style="--h:60px" decoding="async"></span>
+          <span class="lg" aria-hidden="true"><img src="assets/logos-light/sa-team.webp" alt="" width="454" height="169" style="--h:56px" decoding="async"></span>
+          <span class="lg" aria-hidden="true"><img src="assets/logos-light/c21-nacoes.webp" alt="" width="480" height="119" style="--h:46px" decoding="async"></span>
+          <span class="lg" aria-hidden="true"><img src="assets/logos-light/era-benfica.webp" alt="" width="255" height="389" style="--h:66px" decoding="async"></span>
+          <span class="lg" aria-hidden="true"><img src="assets/logos-light/hallstar.webp" alt="" width="480" height="317" style="--h:66px" decoding="async"></span>
+          <span class="lg" aria-hidden="true"><img src="assets/logos-light/7hills.webp" alt="" width="453" height="154" style="--h:54px" decoding="async"></span>
+          <span class="lg" aria-hidden="true"><img src="assets/logos-light/hm-team.webp" alt="" width="343" height="248" style="--h:66px" decoding="async"></span>
+          <span class="lg" aria-hidden="true"><img src="assets/logos-light/vm-real-estate.webp" alt="" width="480" height="293" style="--h:66px" decoding="async"></span>
+          <span class="lg" aria-hidden="true"><img src="assets/logos-light/newbroker.webp" alt="" width="214" height="349" style="--h:66px" decoding="async"></span>
+          <span class="lg" aria-hidden="true"><img src="assets/logos-light/viver-nas-ondas.webp" alt="" width="480" height="120" style="--h:46px" decoding="async"></span>
+          <span class="lg" aria-hidden="true"><img src="assets/logos-light/ap-imobiliaria.webp" alt="" width="480" height="329" style="--h:66px" decoding="async"></span>
+          <span class="lg" aria-hidden="true"><img src="assets/logos-light/feel-your-home.webp" alt="" width="330" height="132" style="--h:58px" decoding="async"></span>
+          <span class="lg" aria-hidden="true"><img src="assets/logos-light/wise.webp" alt="" width="389" height="295" style="--h:66px" decoding="async"></span>
+          <span class="lg" aria-hidden="true"><img src="assets/logos-light/livingwell.webp" alt="" width="368" height="362" style="--h:66px" decoding="async"></span>
+          <span class="lg" aria-hidden="true"><img src="assets/logos-light/maisconsultores.webp" alt="" width="520" height="57" style="--h:22px" decoding="async"></span>
+          <span class="lg" aria-hidden="true"><img src="assets/logos-light/imo-feira.webp" alt="" width="306" height="100" style="--h:53px" decoding="async"></span>
+          <span class="lg" aria-hidden="true"><img src="assets/logos-light/era-arrabida.webp" alt="" width="119" height="200" style="--h:66px" decoding="async"></span>
+          <span class="lg" aria-hidden="true"><img src="assets/logos-light/c21-cardeira-costa.webp" alt="" width="204" height="53" style="--h:47px" decoding="async"></span>
+        </div>
+      </div>
+    </div>
     </div>
   </div>
 </section>
@@ -517,7 +595,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;
     <div class="vtrack rv" id="vtrack" tabindex="0" aria-label="Carrossel de vídeos do 4Talks"></div>
     <div class="vfoot rv">
       <div class="vbar" aria-hidden="true"><i id="vbar"></i></div>
-      <a class="btn vyt" href="https://www.youtube.com/@4Talkspodcastportugal/shorts" target="_blank" rel="noopener noreferrer">Ver todos no YouTube <span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="btn vyt" href="https://www.youtube.com/@4Talkspodcastportugal/shorts" target="_blank" rel="noopener noreferrer">Ver todos no YouTube</a>
     </div>
   </div>
 </section>
@@ -526,7 +604,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;
 <footer>
   <div class="wrap">
     <div class="sig">
-      <b>Pedro Casimiro</b><small>Fundador da 4Improvements</small>
+      <b>Pedro Ferreira</b><small>Fundador da 4Improvements</small>
       <p>Não se trata apenas de utilizar Inteligência Artificial. Trata-se de descobrir aquilo em que a tua agência se pode transformar.</p>
     </div>
     <nav class="links" aria-label="Ligações">
@@ -537,17 +615,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;
   </div>
 </footer>
 
-<div class="modal" id="modal" role="presentation">
-  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mt">
-    <button type="button" id="mclose" aria-label="Fechar">×</button>
-    <h2 id="mt">Marcação da sessão</h2>
-    <p>A ligação de agenda e pagamento ainda não foi configurada nesta versão da página.</p>
-  </div>
-</div>
-
 <script>
-// Colar aqui o link de marcação e pagamento (Calendly, Cal.com, Stripe...).
-const BOOKING_URL = '';
+// O formulário envia os dados para este webhook (GoHighLevel) e depois abre o WhatsApp.
+const WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/lwdT8imgib43lDC9X1SC/webhook-trigger/29741ec6-ddd9-4652-ab97-51e2b689313c';
+// Destino final: conversa no WhatsApp com a mensagem já escrita.
+const WHATSAPP_URL = 'https://wa.me/351963934488?text=Ol%C3%A1%21%20Tenho%20interesse%20na%20Consultoria%20Individual%20com%20Pedro%20Ferreira%20e%20gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es.';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -676,18 +748,48 @@ renderVideos();
   } catch (e) { /* sem rede ou serviço indisponível: mantém a lista inicial */ }
 })();
 
-/* marcação */
-const modal = $('#modal'), mclose = $('#mclose');
-let last;
-$$('[data-book]').forEach(b => b.addEventListener('click', e => {
+/* formulário: valida e abre o WhatsApp */
+const leadForm = $('#lead-form'), leadBtn = $('#lead-btn');
+const rules = {
+  nome: v => v.trim().length >= 2 || 'Indica o teu nome.',
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || 'Indica um email válido.',
+  telemovel: v => { const d = v.replace(/\D/g, ''); return (/^[+\d\s()\-.]+$/.test(v.trim()) && d.length >= 9 && d.length <= 15) || 'Indica um telemóvel válido (mínimo 9 dígitos).'; }
+};
+function checkField(input) {
+  const res = rules[input.name](input.value);
+  const box = input.closest('.fld');
+  box.classList.toggle('err', res !== true);
+  box.querySelector('.msg').textContent = res === true ? '' : res;
+  input.setAttribute('aria-invalid', res !== true);
+  return res === true;
+}
+$$('input', leadForm).forEach(i => {
+  i.addEventListener('blur', () => { if (i.value) checkField(i); });
+  i.addEventListener('input', () => { if (i.closest('.fld').classList.contains('err')) checkField(i); });
+});
+leadForm.addEventListener('submit', async e => {
   e.preventDefault();
-  if (BOOKING_URL) { location.href = BOOKING_URL; return; }
-  last = document.activeElement; modal.classList.add('on'); document.body.classList.add('lock'); mclose.focus();
-}));
-const closeM = () => { modal.classList.remove('on'); document.body.classList.remove('lock'); last && last.focus(); };
-mclose.addEventListener('click', closeM);
-modal.addEventListener('click', e => { if (e.target === modal) closeM(); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('on')) closeM(); });
+  const results = $$('input', leadForm).map(checkField);
+  if (results.includes(false)) { $$('input', leadForm).find(i => i.getAttribute('aria-invalid') === 'true').focus(); return; }
+  const label = 'Quero marcar a minha sessão ';
+  leadBtn.disabled = true;
+  leadBtn.firstChild.textContent = 'A enviar… ';
+  const data = new FormData(leadForm);
+  const payload = {
+    nome: String(data.get('nome')).trim(),
+    email: String(data.get('email')).trim(),
+    telemovel: String(data.get('telemovel')).trim(),
+    origem: 'Landing page - Consultoria 1:1',
+    pagina: location.href,
+    data: new Date().toISOString()
+  };
+  // envia os dados; se falhar ou demorar, o contacto não fica bloqueado e abre o WhatsApp na mesma
+  const send = fetch(WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), keepalive: true }).catch(() => {});
+  await Promise.race([send, new Promise(r => setTimeout(r, 3000))]);
+  leadBtn.firstChild.textContent = 'A abrir o WhatsApp… ';
+  location.href = WHATSAPP_URL;
+  setTimeout(() => { leadBtn.disabled = false; leadBtn.firstChild.textContent = label; }, 4000);
+});
 </script>
 </body>
 </html>
